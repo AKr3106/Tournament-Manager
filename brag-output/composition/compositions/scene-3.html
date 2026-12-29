@@ -1,0 +1,202 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #020617;
+      font-family: Inter, sans-serif;
+      color: #f8fafc;
+      overflow: hidden;
+      padding: 76px 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .s3-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 34px;
+    }
+    .s3-kicker {
+      color: #a5b4fc;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .s3-h2 {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .s3-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .s3-card {
+      background: #0f172a;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 32px;
+    }
+    .s3-card-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .s3-table {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s3-row {
+      display: grid;
+      grid-template-columns: 1.6fr 0.4fr 0.4fr 0.4fr;
+      align-items: center;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: #1e293b;
+      font-size: 21px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .s3-row-head {
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 20px;
+    }
+    .s3-pts {
+      color: #a5b4fc;
+      font-weight: 900;
+      text-align: right;
+    }
+    .s3-num {
+      text-align: right;
+      color: #e2e8f0;
+    }
+    .s3-match-box {
+      background: #0f172a;
+      border: 2px solid rgba(129, 140, 248, 0.45);
+      border-radius: 22px;
+      padding: 32px;
+    }
+    .s3-scoreline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: #1e293b;
+      margin-bottom: 22px;
+      font-size: 26px;
+      font-weight: 900;
+    }
+    .s3-score-pill {
+      padding: 8px 20px;
+      border-radius: 10px;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 28px;
+    }
+    .s3-events {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s3-event-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 20px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .s3-motm {
+      background: #312e81;
+      border: 1px solid #818cf8;
+      color: #ffffff;
+      font-weight: 800;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-3" data-width="1920" data-height="1080">
+    <div id="s3-main-clip" class="clip" data-start="0" data-duration="5.5">
+      <div id="s3-stage">
+        <div class="s3-header">
+          <div>
+            <div class="s3-kicker">Step 2 · Live Standings &amp; Match Stats</div>
+            <h2 class="s3-h2">Group Tables &amp; Match Events</h2>
+          </div>
+        </div>
+
+        <div class="s3-grid">
+          <div class="s3-card">
+            <div class="s3-card-title">
+              <span>Group A &amp; B Standings</span>
+              <span>Live</span>
+            </div>
+            <div class="s3-table">
+              <div class="s3-row s3-row-head">
+                <span>Team</span><span class="s3-num">W</span><span class="s3-num">GD</span><span class="s3-pts">PTS</span>
+              </div>
+              <div id="s3-r1" class="s3-row"><span>Victorious Five</span><span class="s3-num">2</span><span class="s3-num">+4</span><span class="s3-pts">6</span></div>
+              <div id="s3-r2" class="s3-row"><span>Dream Makers</span><span class="s3-num">2</span><span class="s3-num">+3</span><span class="s3-pts">6</span></div>
+              <div id="s3-r3" class="s3-row"><span>Goal Digger FC</span><span class="s3-num">1</span><span class="s3-num">+1</span><span class="s3-pts">4</span></div>
+              <div id="s3-r4" class="s3-row"><span>Gladiator FC</span><span class="s3-num">1</span><span class="s3-num">0</span><span class="s3-pts">3</span></div>
+              <div id="s3-r5" class="s3-row"><span>Pancha Pandav</span><span class="s3-num">0</span><span class="s3-num">-3</span><span class="s3-pts">1</span></div>
+              <div id="s3-r6" class="s3-row"><span>Atletico FC</span><span class="s3-num">0</span><span class="s3-num">-5</span><span class="s3-pts">0</span></div>
+            </div>
+          </div>
+
+          <div class="s3-match-box">
+            <div class="s3-card-title">
+              <span>Matchday Card · Expanded</span>
+              <span>FT</span>
+            </div>
+            <div class="s3-scoreline">
+              <span>Dream Makers</span>
+              <span class="s3-score-pill">2 – 1</span>
+              <span>Gladiator FC</span>
+            </div>
+            <div id="s3-events" class="s3-events">
+              <div class="s3-event-item"><span>Goalscorer</span><span>Aarav M. (14', 38')</span></div>
+              <div class="s3-event-item"><span>Assist</span><span>Rohan K. (38')</span></div>
+              <div class="s3-event-item s3-motm"><span>Man of the Match (MOTM)</span><span>Aarav M.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s3-stage", { opacity: 0, x: 48 }, { opacity: 1, x: 0, duration: 0.32, ease: "power4.out" }, 0);
+
+    // beat-grid: every-other-beat stagger for readable rows (8.22s, 9.29s, 10.38s global -> 0.22s, 1.29s, 2.38s local)
+    tl.fromTo(["#s3-r1", "#s3-r2"], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, stagger: 0.08, ease: "power3.out" }, 0.22)
+      .fromTo(["#s3-r3", "#s3-r4"], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, stagger: 0.08, ease: "power3.out" }, 1.29)
+      .fromTo(["#s3-r5", "#s3-r6"], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, stagger: 0.08, ease: "power3.out" }, 2.38);
+
+    // Match Card events expand at 2.95s (10.95s global)
+    tl.fromTo("#s3-events", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "power4.out" }, 2.95);
+
+    // Clean exit before 5.5s
+    tl.to("#s3-stage", { opacity: 0, x: -48, duration: 0.25, ease: "power3.in" }, 5.20);
+
+    window.__timelines["scene-3"] = tl;
+  </script>
+</template>

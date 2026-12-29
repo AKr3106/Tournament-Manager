@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #020617;
+      font-family: Inter, sans-serif;
+      color: #f8fafc;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 110px;
+    }
+    .s5-glow {
+      position: absolute;
+      width: 1000px;
+      height: 1000px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.28) 0%, rgba(168, 85, 247, 0.14) 45%, rgba(2, 6, 23, 0) 72%);
+      top: 50%;
+      left: 50%;
+      margin-top: -500px;
+      margin-left: -500px;
+      pointer-events: none;
+    }
+    .s5-awards {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 44px;
+      position: relative;
+      z-index: 2;
+    }
+    .s5-award {
+      padding: 16px 30px;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 2px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .s5-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .s5-logo {
+      width: 260px;
+      height: 200px;
+      object-fit: contain;
+    }
+    .s5-title {
+      font-size: 72px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #f8fafc;
+    }
+    .s5-motto {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: #c7d2fe;
+      text-transform: uppercase;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-5" data-width="1920" data-height="1080">
+    <div id="s5-glow-clip" class="clip" data-start="0" data-duration="3">
+      <div id="s5-glow" class="s5-glow"></div>
+    </div>
+    <div id="s5-main-clip" class="clip" data-start="0" data-duration="3">
+      <div class="s5-awards">
+        <div id="s5-a1" class="s5-award">Golden Ball</div>
+        <div id="s5-a2" class="s5-award">Golden Boot</div>
+        <div id="s5-a3" class="s5-award">Golden Gloves</div>
+      </div>
+      <div id="s5-brand" class="s5-brand">
+        <img class="s5-logo" src="assets/rkm_legacy_league_logo.svg" alt="RKM Legacy League Crest" />
+        <h1 class="s5-title">RKM Legacy League</h1>
+        <div class="s5-motto">COMPETE · RISE · CONQUER</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5-glow", { opacity: 0.5, scale: 0.92 }, { opacity: 1, scale: 1.05, duration: 1.2, ease: "power3.out" }, 0);
+
+    // 3 Global Awards arrive rapidly
+    tl.fromTo(["#s5-a1", "#s5-a2", "#s5-a3"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, stagger: 0.14, ease: "power3.out" }, 0.10);
+
+    // beat-locked: 18.01s global (1.01s local) — Crest + League Title + Motto lock
+    tl.fromTo("#s5-brand", { opacity: 0, scale: 0.92, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.40, ease: "power4.out" }, 0.95);
+
+    window.__timelines["scene-5"] = tl;
+  </script>
+</template>

@@ -1,0 +1,270 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #020617;
+      font-family: Inter, sans-serif;
+      color: #f8fafc;
+      overflow: hidden;
+      padding: 80px 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .s2-glow {
+      position: absolute;
+      width: 960px;
+      height: 960px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.20) 0%, rgba(99, 102, 241, 0.14) 50%, rgba(2, 6, 23, 0) 75%);
+      top: 60px;
+      left: 480px;
+      pointer-events: none;
+    }
+    .s2-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 2;
+    }
+    .s2-kicker {
+      color: #f9a8d4;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .s2-h2 {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+    .s2-badge {
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 1px solid rgba(165, 180, 252, 0.35);
+      color: #e2e8f0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .s2-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      position: relative;
+      z-index: 2;
+    }
+    .s2-panel {
+      background: #0f172a;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 500px;
+      position: relative;
+    }
+    .s2-panel-label {
+      font-size: 18px;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .s2-slot-box {
+      margin: 28px 0;
+      height: 150px;
+      border-radius: 18px;
+      background: #020617;
+      border: 2px solid rgba(236, 72, 153, 0.55);
+      overflow: hidden;
+      position: relative;
+    }
+    .s2-slot-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+    }
+    .s2-slot-item {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+    .s2-slot-name {
+      font-size: 46px;
+      font-weight: 900;
+      color: #f8fafc;
+    }
+    .s2-slot-pos {
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: #312e81;
+      color: #e0e7ff;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .s2-draw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 32px;
+      border-radius: 14px;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      width: 100%;
+      position: relative;
+    }
+    .s2-cursor {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      right: 120px;
+      bottom: 24px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .s2-team-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 20px;
+    }
+    .s2-team-name {
+      font-size: 34px;
+      font-weight: 900;
+      color: #93c5fd;
+    }
+    .s2-team-count {
+      font-size: 20px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .s2-roster {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s2-player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 22px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .s2-player-new {
+      background: #1e1b4b;
+      border: 2px solid #818cf8;
+    }
+    .s2-pos-tag {
+      font-size: 16px;
+      font-weight: 800;
+      color: #c7d2fe;
+      background: #312e81;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-2" data-width="1920" data-height="1080">
+    <div id="s2-glow-clip" class="clip" data-start="0" data-duration="5">
+      <div id="s2-glow" class="s2-glow"></div>
+    </div>
+    <div id="s2-main-clip" class="clip" data-start="0" data-duration="5">
+      <div id="s2-stage">
+        <div class="s2-header">
+          <div>
+            <div class="s2-kicker">Step 1 · Live Lottery Draft</div>
+            <h2 class="s2-h2">Randomized Player-to-Team Draw</h2>
+          </div>
+          <div class="s2-badge">6 Teams · 5 Players Each</div>
+        </div>
+
+        <div class="s2-grid">
+          <div id="s2-left" class="s2-panel">
+            <div>
+              <div class="s2-panel-label">Slot-Machine Draft Roller</div>
+              <div class="s2-slot-box">
+                <div id="s2-track" class="s2-slot-track">
+                  <div class="s2-slot-item"><span class="s2-slot-name">Rohan K.</span><span class="s2-slot-pos">DF</span></div>
+                  <div class="s2-slot-item"><span class="s2-slot-name">Kabir T.</span><span class="s2-slot-pos">GK</span></div>
+                  <div class="s2-slot-item"><span class="s2-slot-name">Vikram S.</span><span class="s2-slot-pos">FW</span></div>
+                  <div class="s2-slot-item"><span class="s2-slot-name">Dev P.</span><span class="s2-slot-pos">DF</span></div>
+                  <div class="s2-slot-item"><span class="s2-slot-name">Aarav M.</span><span class="s2-slot-pos">FW</span></div>
+                </div>
+              </div>
+            </div>
+            <div id="s2-btn" class="s2-draw-btn">Draw Next Player</div>
+            <svg id="s2-cursor" class="s2-cursor" viewBox="0 0 24 24" fill="#ffffff" stroke="#020617" stroke-width="1.5">
+              <path d="M5 3l14 9-6 1.5L10.5 20z" />
+            </svg>
+          </div>
+
+          <div id="s2-right" class="s2-panel">
+            <div>
+              <div class="s2-team-head">
+                <span class="s2-team-name">Dream Makers</span>
+                <span id="s2-count" class="s2-team-count">Squad 5 / 5</span>
+              </div>
+              <div class="s2-roster">
+                <div class="s2-player-row"><span>1. Rohan K. (C)</span><span class="s2-pos-tag">FW</span></div>
+                <div class="s2-player-row"><span>2. Kabir T.</span><span class="s2-pos-tag">GK</span></div>
+                <div class="s2-player-row"><span>3. Vikram S.</span><span class="s2-pos-tag">DF</span></div>
+                <div class="s2-player-row"><span>4. Dev P.</span><span class="s2-pos-tag">DF</span></div>
+                <div id="s2-new-pick" class="s2-player-row s2-player-new"><span>5. Aarav M. · LOCKED</span><span class="s2-pos-tag">FW</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Stage entrance
+    tl.fromTo("#s2-stage", { opacity: 0, x: 48 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 0);
+
+    // Subtle glow pulse
+    tl.fromTo("#s2-glow", { opacity: 0.6 }, { opacity: 1, duration: 1.5, ease: "sine.inOut" }, 0.5)
+      .to("#s2-glow", { opacity: 0.65, duration: 1.5, ease: "sine.inOut" }, 2.2);
+
+    // Simulated cursor moves to button and clicks at 0.55s (3.55s global)
+    tl.fromTo("#s2-cursor", { opacity: 0, x: 40, y: 40 }, { opacity: 1, x: 0, y: 0, duration: 0.35, ease: "power3.out" }, 0.15)
+      .to("#s2-btn", { scale: 0.96, duration: 0.08, ease: "power2.in" }, 0.55)
+      .to("#s2-btn", { scale: 1, duration: 0.14, ease: "power2.out" }, 0.63)
+      .to("#s2-cursor", { opacity: 0, duration: 0.2 }, 0.85);
+
+    // Decelerating slot-machine roll (mirrors runRollAnimation in Lottery.jsx)
+    tl.fromTo("#s2-track", { y: 0 }, { y: -150, duration: 0.24, ease: "power2.out" }, 1.05)
+      .to("#s2-track", { y: -300, duration: 0.28, ease: "power2.out" }, 1.32)
+      .to("#s2-track", { y: -450, duration: 0.34, ease: "power3.out" }, 1.65)
+      .to("#s2-track", { y: -600, duration: 0.42, ease: "expo.out" }, 2.05);
+
+    // Locked player card slides into Dream Makers roster at 2.45s (5.45s global)
+    tl.fromTo("#s2-new-pick", { opacity: 0, x: -36, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.42, ease: "power4.out" }, 2.45);
+
+    // Clean exit before 5.0s
+    tl.to("#s2-stage", { opacity: 0, x: -48, duration: 0.25, ease: "power3.in" }, 4.70);
+
+    window.__timelines["scene-2"] = tl;
+  </script>
+</template>

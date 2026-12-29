@@ -1,0 +1,151 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Background","default":"#020617"},
+    {"id":"color-surface","type":"color","label":"Surface","default":"#0f172a"},
+    {"id":"color-ink","type":"color","label":"Text","default":"#f8fafc"},
+    {"id":"color-accent","type":"color","label":"Accent","default":"#818cf8"},
+    {"id":"color-live","type":"color","label":"Live Pill","default":"#ec4899"},
+    {"id":"font-display","type":"string","label":"Display font","default":"Inter"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>RKM Legacy League — Brag</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #020617;
+        --color-surface: #0f172a;
+        --color-ink: #f8fafc;
+        --color-accent: #818cf8;
+        --color-live: #ec4899;
+        --font-display: Inter, sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+        font-family: var(--font-display);
+        color: var(--color-ink);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: var(--color-ground);
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="scene-1"
+        class="clip"
+        data-composition-id="scene-1"
+        data-composition-src="compositions/scene-1.html"
+        data-start="0"
+        data-duration="3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-2"
+        class="clip"
+        data-composition-id="scene-2"
+        data-composition-src="compositions/scene-2.html"
+        data-start="3"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-3"
+        class="clip"
+        data-composition-id="scene-3"
+        data-composition-src="compositions/scene-3.html"
+        data-start="8"
+        data-duration="5.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-4"
+        class="clip"
+        data-composition-id="scene-4"
+        data-composition-src="compositions/scene-4.html"
+        data-start="13.5"
+        data-duration="3.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-5"
+        class="clip"
+        data-composition-id="scene-5"
+        data-composition-src="compositions/scene-5.html"
+        data-start="17"
+        data-duration="3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Music Bed (109.96 BPM) -->
+      <audio
+        id="bg-music"
+        data-start="0"
+        data-duration="20"
+        data-track-index="10"
+        data-volume="0.34"
+        data-fade-in="0.3"
+        data-fade-out="1.2"
+        src="assets/music/happy-beats-business-moves-vol-10-by-ende-dot-app.mp3"
+      ></audio>
+
+      <!-- Motion-matched SFX -->
+      <audio id="sfx-pill" data-start="0.20" data-duration="0.4" data-track-index="11" data-volume="0.70" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <audio id="sfx-click-draw" data-start="3.55" data-duration="0.3" data-track-index="11" data-volume="0.75" src="assets/sfx/interface/click_003.ogg"></audio>
+      <audio id="sfx-tick-1" data-start="4.05" data-duration="0.25" data-track-index="11" data-volume="0.45" src="assets/sfx/impact/footstep_wood_000.ogg"></audio>
+      <audio id="sfx-tick-2" data-start="4.32" data-duration="0.25" data-track-index="11" data-volume="0.45" src="assets/sfx/impact/footstep_wood_001.ogg"></audio>
+      <audio id="sfx-tick-3" data-start="4.65" data-duration="0.25" data-track-index="11" data-volume="0.48" src="assets/sfx/impact/footstep_wood_002.ogg"></audio>
+      <audio id="sfx-tick-4" data-start="5.05" data-duration="0.25" data-track-index="11" data-volume="0.50" src="assets/sfx/impact/footstep_wood_004.ogg"></audio>
+      <audio id="sfx-draft-lock" data-start="5.45" data-duration="0.6" data-track-index="11" data-volume="0.75" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+      <audio id="sfx-standings-1" data-start="8.20" data-duration="0.4" data-track-index="11" data-volume="0.55" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <audio id="sfx-standings-2" data-start="9.25" data-duration="0.4" data-track-index="11" data-volume="0.55" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <audio id="sfx-motm-expand" data-start="10.95" data-duration="0.4" data-track-index="11" data-volume="0.70" src="assets/sfx/interface/switch_007.ogg"></audio>
+      <audio id="sfx-pen-score" data-start="14.70" data-duration="0.5" data-track-index="11" data-volume="0.75" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-crest-bell" data-start="17.95" data-duration="1.8" data-track-index="11" data-volume="0.80" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

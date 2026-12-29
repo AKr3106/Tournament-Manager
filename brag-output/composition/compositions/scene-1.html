@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #020617;
+      font-family: Inter, sans-serif;
+      color: #f8fafc;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s1-glow {
+      position: absolute;
+      width: 1100px;
+      height: 1100px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(168, 85, 247, 0.12) 45%, rgba(2, 6, 23, 0) 72%);
+      top: 50%;
+      left: 50%;
+      margin-top: -550px;
+      margin-left: -550px;
+      pointer-events: none;
+    }
+    .s1-wrap {
+      position: relative;
+      z-index: 2;
+      width: 1480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 32px;
+    }
+    .s1-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 34px;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 2px solid rgba(236, 72, 153, 0.55);
+      box-shadow: 0 0 36px rgba(236, 72, 153, 0.28);
+    }
+    .s1-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #ec4899;
+      box-shadow: 0 0 14px #ec4899;
+    }
+    .s1-pill-text {
+      color: #f9a8d4;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .s1-title {
+      font-size: 92px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #f8fafc;
+    }
+    .s1-title-accent {
+      color: #a5b4fc;
+    }
+    .s1-sub {
+      font-size: 32px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      max-width: 1080px;
+      font-weight: 400;
+    }
+    .s1-meta {
+      display: flex;
+      gap: 20px;
+      margin-top: 8px;
+    }
+    .s1-chip {
+      padding: 10px 22px;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-1" data-width="1920" data-height="1080">
+    <div id="s1-glow-clip" class="clip" data-start="0" data-duration="3">
+      <div id="s1-glow" class="s1-glow"></div>
+    </div>
+    <div id="s1-main-clip" class="clip" data-start="0" data-duration="3">
+      <div id="s1-wrap" class="s1-wrap">
+        <div id="s1-pill" class="s1-pill">
+          <span id="s1-dot" class="s1-dot"></span>
+          <span class="s1-pill-text">Lottery is Live</span>
+        </div>
+        <h1 id="s1-title" class="s1-title">
+          Welcome to <span class="s1-title-accent">RKM Legacy League</span>
+        </h1>
+        <p id="s1-sub" class="s1-sub">
+          The ultimate football league organized by the students of RKM.
+        </p>
+        <div id="s1-meta" class="s1-meta">
+          <span class="s1-chip">6 Teams</span>
+          <span class="s1-chip">Live Lottery Draft</span>
+          <span class="s1-chip">Knockout Brackets</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Subtle beat-paced glow breathing (109.96 BPM)
+    tl.fromTo("#s1-glow", { opacity: 0.65, scale: 0.95 }, { opacity: 1, scale: 1.06, duration: 1.5, ease: "sine.inOut" }, 0)
+      .to("#s1-glow", { opacity: 0.72, scale: 0.98, duration: 1.4, ease: "sine.inOut" }, 1.5);
+
+    // beat-locked: 0.27s (live pill)
+    tl.fromTo("#s1-pill", { opacity: 0, y: -24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 0.20)
+      .fromTo("#s1-title", { opacity: 0, filter: "blur(8px)", y: 20 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.40, ease: "power4.out" }, 0.45)
+      .fromTo("#s1-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.75)
+      .fromTo("#s1-meta", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" }, 0.95);
+
+    // Pulse dot on beats (0.82s, 1.37s, 1.90s, 2.46s)
+    tl.fromTo("#s1-dot", { scale: 1 }, { scale: 1.45, duration: 0.14, ease: "power2.out" }, 0.82)
+      .to("#s1-dot", { scale: 1, duration: 0.22, ease: "power2.in" }, 0.96)
+      .fromTo("#s1-dot", { scale: 1 }, { scale: 1.45, duration: 0.14, ease: "power2.out", immediateRender: false }, 1.90)
+      .to("#s1-dot", { scale: 1, duration: 0.22, ease: "power2.in" }, 2.04);
+
+    // Clean exit before 3.0s
+    tl.to("#s1-wrap", { opacity: 0, y: -24, duration: 0.22, ease: "power3.in" }, 2.75);
+
+    window.__timelines["scene-1"] = tl;
+  </script>
+</template>

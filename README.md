@@ -4,6 +4,14 @@ A full-stack web application for managing the **RKM Legacy League** — a privat
 
 ---
 
+## 🎬 Launch Video
+
+<video src="https://github.com/AKr3106/Tournament-Manager/raw/master/brag-output/brag.mp4" controls width="100%"></video>
+
+> [Watch Launch Video (`brag.mp4`)](brag-output/brag.mp4)
+
+---
+
 ## ✨ Features
 
 - 🔐 **Authentication** — Sign up / Sign in with JWT-based auth (stored in HTTP-only cookies). Role-based access (`user` / `admin`).

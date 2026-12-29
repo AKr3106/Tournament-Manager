@@ -5,3 +5,6 @@ backend/.env
 
 # Ignore all node_modules folders
 **/node_modules/
+
+# Ignore Hyperframes check/render cache
+brag-output/composition/.hyperframes/
