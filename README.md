@@ -6,9 +6,9 @@ A full-stack web application for managing the **RKM Legacy League** — a privat
 
 ## 🎬 Launch Video
 
-<video src="https://github.com/AKr3106/Tournament-Manager/raw/master/brag-output/brag.mp4" controls width="100%"></video>
+[![RKM Legacy League Launch Video](brag-output/brag.jpg)](https://github.com/AKr3106/Tournament-Manager/blob/master/brag-output/brag.mp4)
 
-> [Watch Launch Video (`brag.mp4`)](brag-output/brag.mp4)
+> Click the preview above to watch [`brag.mp4`](brag-output/brag.mp4)
 
 ---
 
